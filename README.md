@@ -4,6 +4,20 @@
 
 Este repositório evolui o conceito do Mercado Djuntu para uma plataforma completa: publicações, feed inteligente, stories, vídeos, mensagens, marketplace integrado, inteligência artificial própria, notificações e administração.
 
+## Capturas de ecrã
+
+| Login | Feed |
+| --- | --- |
+| ![Login](docs/screenshots/01-login.png) | ![Feed](docs/screenshots/02-feed.png) |
+
+![Marketplace](docs/screenshots/03-marketplace.png)
+
+| Chat em tempo real | BussuDjuntu AI |
+| --- | --- |
+| ![Chat](docs/screenshots/05-chat.png) | ![AI](docs/screenshots/06-ai.png) |
+
+![Mobile](docs/screenshots/07-mobile.png)
+
 ## Stack
 
 | Camada | Tecnologia |
