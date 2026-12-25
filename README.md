@@ -18,7 +18,7 @@ Este repositório evolui o conceito do Mercado Djuntu para uma plataforma comple
 
 Sem dependência obrigatória do Supabase — a arquitetura permite migração futura.
 
-## Funcionalidades implementadas (Fases 1–3)
+## Funcionalidades implementadas
 
 - **Autenticação**: registo, login (email ou utilizador), logout com invalidação de sessão, gestão de perfil (bio, avatar, capa, conta privada, visibilidade online)
 - **Utilizadores**: perfis públicos com estatísticas, seguidores/seguidos, sugestões, pesquisa, bloqueio e silenciamento
@@ -32,19 +32,28 @@ Sem dependência obrigatória do Supabase — a arquitetura permite migração f
 ```bash
 npm install
 cp .env.example .env   # ajustar valores
-npm start              # API em http://localhost:3000
+npm start              # API + frontend em http://localhost:3000 (precisa de `npm run build:web`)
 npm test               # suite de testes da API
+npm run build:web      # compila o frontend React (web/dist)
+```
+
+Desenvolvimento do frontend com hot-reload (dous terminais):
+
+```bash
+npm start              # API na porta 3000
+npm --prefix web run dev   # Vite na porta 5173, com proxy para a API
 ```
 
 ## Roadmap
 
-- [ ] Frontend React (navegação responsiva, sidebar/bottom nav)
-- [ ] FASE 4 — Seguidores, pesquisa e explore (frontend)
-- [ ] FASE 5 — Stories e vídeos curtos
-- [ ] FASE 6 — Mensagens em tempo real e notificações (SSE)
-- [ ] FASE 7 — Marketplace integrado (produtos, avaliações, contacto a vendedores)
-- [ ] FASE 8 — BussuDjuntu AI (assistant real via provider modular)
-- [ ] FASE 9 — Administração, moderação e registos
+- [x] Frontend React v1 — auth, feed, explore, perfil, notificações (sidebar desktop + bottom nav mobile)
+- [x] FASE 4 — Pesquisa de pessoas e sugestões com follow (frontend + backend)
+- [x] FASE 5 — Stories backend (24h, views únicas, lista de visualizadores)
+- [x] FASE 6 — Messages backend + SSE em tempo real (individuais, grupos, medias, não lidas)
+- [x] FASE 7 — Marketplace backend (produtos, fotos, pesquisa/filtros, avaliações, contacto a vendedor)
+- [x] FASE 8 — BussuDjuntu AI backend (provider modular Mistral: chat, descrições, hashtags, improve)
+- [x] FASE 9 — Administration backend (denúncias, moderação, roles, verificação, logs de auditoria)
+- [x] Frontend das fases 5–9 (stories, mensagens SSE, marketplace, AI, admin)
 - [ ] FASE 10 — Testes E2E, otimizações e launch
 
 ## Estrutura

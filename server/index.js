@@ -4,12 +4,18 @@ import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { config } from './config.js';
 import './db/index.js';
-import { optionalAuth } from './middleware/auth.js';
+import { optionalAuth, requireAuth } from './middleware/auth.js';
 import { HttpError } from './utils/http.js';
+import { addClient } from './services/events.js';
 import authRoutes from './routes/auth.js';
 import userRoutes from './routes/users.js';
 import postRoutes from './routes/posts.js';
 import notificationRoutes from './routes/notifications.js';
+import storyRoutes from './routes/stories.js';
+import messageRoutes from './routes/messages.js';
+import marketplaceRoutes from './routes/marketplace.js';
+import aiRoutes from './routes/ai.js';
+import adminRoutes from './routes/admin.js';
 
 export const app = express();
 app.disable('x-powered-by');
@@ -21,7 +27,21 @@ app.use('/api', optionalAuth);
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/notifications', notificationRoutes);
+app.use('/api/stories', storyRoutes);
+app.use('/api', messageRoutes);
+app.use('/api', marketplaceRoutes);
+app.use('/api/ai', aiRoutes);
+app.use('/api/admin', adminRoutes);
 app.use('/api', postRoutes);
+
+app.get('/api/events', requireAuth, (req, res) => {
+  res.writeHead(200, {
+    'Content-Type': 'text/event-stream',
+    'Cache-Control': 'no-cache',
+    Connection: 'keep-alive',
+  });
+  addClient(req.user.id, res);
+});
 
 app.use('/uploads', express.static(config.uploadDir, { maxAge: '7d' }));
 
