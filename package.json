@@ -1,0 +1,16 @@
+{
+  "name": "bussudjuntu",
+  "version": "0.1.0",
+  "private": true,
+  "description": "BussuDjuntu — rede social + marketplace + comunidade digital",
+  "type": "module",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server/index.js",
+    "dev": "node --disable-warning=ExperimentalWarning --watch server/index.js",
+    "test": "node --disable-warning=ExperimentalWarning --test tests/*.test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "multer": "^1.4.5-lts.1"
+  }
+}
